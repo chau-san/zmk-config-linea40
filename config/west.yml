@@ -2,8 +2,8 @@ manifest:
   remotes:
     - name: cormoran
       url-base: https://github.com/cormoran
-    - name: inorichi
-      url-base: https://github.com/inorichi
+    - name: badjeff
+      url-base: https://github.com/badjeff
     - name: caksoylar
       url-base: https://github.com/caksoylar
   projects:
@@ -12,8 +12,8 @@ manifest:
       revision: e5c9b6915b56801193e359dd9bad4a167ce0d1b8
       import: app/west.yml
     - name: zmk-pmw3610-driver
-      remote: inorichi
-      revision: 1d9c2c68ca76012e1b1e5f6ef02fa5eadc4ca399
+      remote: badjeff
+      revision: e970029b42f33613ca8f05baf311dc733cd5a390
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: e6b467792a1dabef8cfa5c9fd26bfefc9c16662b
