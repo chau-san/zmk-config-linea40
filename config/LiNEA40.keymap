@@ -128,18 +128,38 @@
     };
 
     behaviors {
-        re_kp: sensor_rotate_kp {
-            compatible = "zmk,behavior-sensor-rotate-var";
-            #sensor-binding-cells = <2>;
-            bindings = <&kp>, <&kp>;
+        encoder_scroll: encoder_scroll {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
+            tap-ms = <20>;
         };
 
-        mouse_scrl: mouse_wheel_scrl {
-            compatible = "zmk,behavior-sensor-rotate-var";
-            #sensor-binding-cells = <2>;
-            bindings = <&msc>, <&msc>;
+        encoder_volume: encoder_volume {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            cw-binding = <&kp C_VOLUME_DOWN>;
+            ccw-binding = <&kp C_VOLUME_UP>;
+        };
 
-            tap-ms = <20>;
+        encoder_vertical: encoder_vertical {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            cw-binding = <&kp DOWN_ARROW>;
+            ccw-binding = <&kp UP_ARROW>;
+        };
+
+        encoder_horizontal: encoder_horizontal {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            cw-binding = <&kp RIGHT_ARROW>;
+            ccw-binding = <&kp LEFT_ARROW>;
+        };
+
+        encoder_inherit: encoder_inherit {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
         };
     };
 
@@ -154,7 +174,7 @@
 &mt LCTRL ESC  &kp LEFT_WIN  &mt LEFT_ALT GRAVE  &kp LC(SPACE)  &lt 3 TAB      &lt 2 SPACE    &kp BACKSPACE  &lt 3 ENTER         &lt 6 RIGHT_BRACKET  &kp BACKSLASH  &mt RIGHT_SHIFT SLASH
             >;
 
-            sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
+            sensor-bindings = <&encoder_scroll>;
         };
 
         MOUSE {
@@ -164,6 +184,8 @@
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans    &trans  &trans    &trans
 &trans  &trans  &trans  &trans  &to 0   &trans    &trans  &trans            &trans  &trans    &trans
             >;
+
+            sensor-bindings = <&encoder_inherit>;
         };
 
         MARK {
@@ -174,7 +196,7 @@
 &trans                &trans          &trans         &trans       &trans       &trans    &trans  &trans                         &kp ASTERISK          &kp LEFT_PARENTHESIS  &kp LS(QUESTION)
             >;
 
-            sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
+            sensor-bindings = <&encoder_volume>;
         };
 
         SCROLL {
@@ -185,7 +207,7 @@
 &kp QUESTION     &kp DOT       &kp N0        &trans        &trans        &trans    &trans  &trans                            &trans          &trans             &trans
             >;
 
-            sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
+            sensor-bindings = <&encoder_scroll>;
         };
 
         CURSOR {
@@ -196,7 +218,7 @@
 &trans    &trans                  &trans        &trans                   &trans  &trans    &kp BACKSPACE  &kp DOT                        &kp NUMBER_0  &kp ENTER     &kp QUESTION
             >;
 
-            sensor-bindings = <&inc_dec_kp DOWN_ARROW UP_ARROW>;
+            sensor-bindings = <&encoder_vertical>;
         };
 
         FUNCTION {
@@ -207,7 +229,7 @@
 &trans  &trans     &trans     &trans     &trans         &trans    &trans  &trans               &trans               &trans  &trans
             >;
 
-            sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
+            sensor-bindings = <&encoder_scroll>;
         };
 
         WIRELESS {
@@ -218,19 +240,22 @@
 &trans        &trans        &trans        &trans        &trans        &trans    &bootloader  &studio_unlock                &trans        &trans        &bt BT_CLR_ALL
             >;
 
-            sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
+            sensor-bindings = <&encoder_horizontal>;
         };
 
         studio_extra_1 {
             status = "reserved";
+            sensor-bindings = <&encoder_inherit>;
         };
 
         studio_extra_2 {
             status = "reserved";
+            sensor-bindings = <&encoder_inherit>;
         };
 
         studio_extra_3 {
             status = "reserved";
+            sensor-bindings = <&encoder_inherit>;
         };
     };
 };

@@ -34,5 +34,8 @@ manifest:
       remote: cormoran
       revision: d9490e7b5d41c516221d131241009e81740efcee
       import: true
+    - name: zmk-behavior-runtime-sensor-rotate
+      remote: cormoran
+      revision: 8b1125ed676c1f5e14145d217984f33d0ebdcef4
   self:
     path: config
