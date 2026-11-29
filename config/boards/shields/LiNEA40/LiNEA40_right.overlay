@@ -61,15 +61,4 @@
 &trackball_listener {
     status = "okay";
     device = <&trackball>;
-    input-processors = <&mouse_runtime_input_processor>;
-};
-
-&mouse_runtime_input_processor {
-    temp-layer-enabled;
-    temp-layer = <1>;
-    temp-layer-deactivation-delay-ms = <600>;
-};
-
-&scroll_runtime_input_processor {
-    scale-divisor = <4>;
 };
