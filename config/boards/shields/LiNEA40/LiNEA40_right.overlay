@@ -1,4 +1,5 @@
 #include "LiNEA40.dtsi"
+#include <input/processors/runtime-input-processor.dtsi>
 &default_transform {
     col-offset = <6>;
 };
@@ -12,15 +13,6 @@
         , <&gpio0 10 GPIO_ACTIVE_HIGH>  //col4-NFC2
         ;
 };
-
-/ {
-    trackball_listener {
-        compatible = "zmk,input-listener";
-        device = <&trackball>;
-
-    };
-};
-
 
 &pinctrl {
     spi0_default: spi0_default {
@@ -67,4 +59,5 @@
 &trackball_listener {
     status = "okay";
     device = <&trackball>;
+    input-processors = <&mouse_runtime_input_processor>;
 };
