@@ -72,7 +72,8 @@
     // Keep the existing scroll override above the cursor-only override.
 
     scroller {
-        layers = <SCROLL CURSOR>;
+        // MARK and FUNCTION in keymap declaration order.
+        layers = <2 5>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
             //スクロール方向を逆転,,,,,,,,,,,,,,,,
@@ -80,9 +81,8 @@
     };
 
     cursor_without_auto_mouse {
-        // MARK, CURSOR and WIRELESS in the stock declaration order.
-
-        layers = <2 4 6>;
+        // SCROLL, CURSOR and WIRELESS in keymap declaration order.
+        layers = <3 4 6>;
     };
 };
 
