@@ -52,13 +52,34 @@
     };
 };
 
+&zip_temp_layer {
+    // The left and right click bindings on the MOUSE layer.
+    excluded-positions = <16 18>;
+    require-prior-idle-ms = <200>;
+};
+
+&mkp_input_listener {
+    extend_auto_mouse {
+        layers = <MOUSE>;
+        input-processors = <&zip_temp_layer MOUSE 600>;
+    };
+};
+
 &trackball_listener {
+    input-processors = <&zip_temp_layer MOUSE 600>;
+
+    // Keep the existing scroll override above the cursor-only override.
     scroller {
         layers = <SCROLL CURSOR>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
             //スクロール方向を逆転,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>;
+    };
+
+    cursor_without_auto_mouse {
+        // MARK, CURSOR and WIRELESS in the stock declaration order.
+        layers = <2 4 6>;
     };
 };
 
@@ -195,7 +216,7 @@
 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                         &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &trans        &trans        &trans        &trans        &trans                               &trans          &trans        &trans        &trans        &trans
 &trans        &trans        &trans        &trans        &trans                               &trans          &trans        &trans        &trans        &bt BT_CLR
-&trans        &trans        &trans        &trans        &trans        &trans    &bootloader  &studio_unlock                &trans        &trans        &bt BT_CLR_ALL
+&trans        &trans        &trans        &trans        &trans        &trans    &bootloader  &trans                        &trans        &trans        &bt BT_CLR_ALL
             >;
 
             sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
