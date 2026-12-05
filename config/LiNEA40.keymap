@@ -83,49 +83,74 @@
 };
 
 / {
-    combos {
-        compatible = "zmk,combos";
+    runtime_combo_defaults {
+        compatible = "cormoran,runtime-combo-defaults";
 
-        ZenkakuHankaku {
-            bindings = <&kp GRAVE>;
+        combo_zenkakuhankaku {
+            slot = <8>;
+            display-name = "Zenkaku/Hankaku";
             key-positions = <11 12>;
+            bindings = <&kp GRAVE>;
+            timeout-ms = <50>;
         };
 
-        mannaka {
-            bindings = <&mkp MB3>;
+        combo_mannaka {
+            slot = <9>;
+            display-name = "Middle Click";
             key-positions = <7 8>;
+            bindings = <&mkp MB3>;
+            timeout-ms = <50>;
         };
 
-        deri-toKey {
+        combo_deri_tokey {
+            slot = <10>;
+            display-name = "Ctrl+Delete";
+            key-positions = <8 9>;
             bindings = <&kp LC(DELETE)>;
-            key-positions = <9 8>;
+            timeout-ms = <50>;
         };
 
-        leftClick {
+        combo_leftclick {
+            slot = <11>;
+            display-name = "Left Click";
+            key-positions = <16 17>;
             bindings = <&mkp MB1>;
-            key-positions = <17 16>;
+            timeout-ms = <50>;
         };
 
-        RightClick {
+        combo_rightclick {
+            slot = <12>;
+            display-name = "Right Click";
+            key-positions = <17 18>;
             bindings = <&mkp MB2>;
-            key-positions = <18 17>;
+            timeout-ms = <50>;
         };
 
-        PrevClick {
-            bindings = <&mkp MB4>;
+        combo_prevclick {
+            slot = <13>;
+            display-name = "Previous Click";
             key-positions = <27 28>;
+            bindings = <&mkp MB4>;
+            timeout-ms = <50>;
         };
 
-        ClickNext {
-            bindings = <&mkp MB5>;
+        combo_clicknext {
+            slot = <14>;
+            display-name = "Next Click";
             key-positions = <26 27>;
+            bindings = <&mkp MB5>;
+            timeout-ms = <50>;
         };
 
-        machenkan {
-            bindings = <&kp LC(SPACE)>;
+        combo_machenkan {
+            slot = <15>;
+            display-name = "Ctrl+Space";
             key-positions = <12 13>;
+            bindings = <&kp LC(SPACE)>;
+            timeout-ms = <50>;
         };
     };
+
 
     behaviors {
         encoder_scroll: encoder_scroll {
