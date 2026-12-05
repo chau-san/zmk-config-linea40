@@ -14,6 +14,7 @@
 #define FUNCTION 4
 #define SCROLL 5
 #define WIRELESS 6
+#define AUTO_MOUSE 7
 
 //mouse cursol
 
@@ -53,21 +54,20 @@
 };
 
 &zip_temp_layer {
-    // The left and right click bindings on the MOUSE layer.
-
-    excluded-positions = <11 13 16 18>;
+    // The four click keys and the manual auto-mouse exit.
+    excluded-positions = <11 13 16 18 34>;
     require-prior-idle-ms = <200>;
 };
 
 &mkp_input_listener {
     extend_auto_mouse {
-        layers = <MOUSE>;
-        input-processors = <&zip_temp_layer MOUSE 600>;
+        layers = <AUTO_MOUSE>;
+        input-processors = <&zip_temp_layer AUTO_MOUSE 600>;
     };
 };
 
 &trackball_listener {
-    input-processors = <&zip_temp_layer MOUSE 600>;
+    input-processors = <&zip_temp_layer AUTO_MOUSE 600>;
 
     // Keep the existing scroll override above the cursor-only override.
 
@@ -81,8 +81,8 @@
     };
 
     cursor_without_auto_mouse {
-        // SCROLL, CURSOR and WIRELESS in keymap declaration order.
-        layers = <3 4 6>;
+        // CURSOR and WIRELESS in keymap declaration order.
+        layers = <4 6>;
     };
 };
 
@@ -213,6 +213,16 @@
             >;
 
             sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
+        };
+
+        // Above layer 3 so clicks take priority over its number and arrow keys.
+        AUTO_MOUSE {
+            bindings = <
+&trans  &trans    &trans  &trans    &trans                    &trans  &trans    &trans  &trans    &trans
+&trans  &mkp MB2  &trans  &mkp MB1  &trans                    &trans  &mkp MB1  &trans  &mkp MB2  &trans
+&trans  &trans    &trans  &trans    &trans                    &trans  &trans    &trans  &trans    &trans
+&trans  &trans    &trans  &trans    &tog AUTO_MOUSE   &trans    &trans  &trans            &trans  &trans    &trans
+            >;
         };
     };
 };
