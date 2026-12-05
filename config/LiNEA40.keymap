@@ -54,7 +54,7 @@
 
 &zip_temp_layer {
     // The left and right click bindings on the MOUSE layer.
-    excluded-positions = <16 18>;
+    excluded-positions = <11 13 16 18>;
     require-prior-idle-ms = <200>;
 };
 
