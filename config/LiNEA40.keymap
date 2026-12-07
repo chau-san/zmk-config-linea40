@@ -55,6 +55,7 @@
 
 &zip_temp_layer {
     // The four click keys and the manual auto-mouse exit.
+
     excluded-positions = <11 13 16 18 34>;
     require-prior-idle-ms = <200>;
 };
@@ -73,15 +74,17 @@
 
     scroller {
         // MARK and FUNCTION in keymap declaration order.
+
         layers = <2 5>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転,,,,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>;
     };
 
     cursor_without_auto_mouse {
         // CURSOR and WIRELESS in keymap declaration order.
+
         layers = <4 6>;
     };
 };
@@ -118,6 +121,11 @@
         tennki- {
             bindings = <&tog 3>;
             key-positions = <18 19>;
+        };
+
+        modoru {
+            bindings = <&to 0>;
+            key-positions = <17 16>;
         };
     };
 
@@ -216,12 +224,13 @@
         };
 
         // Above layer 3 so clicks take priority over its number and arrow keys.
+
         AUTO_MOUSE {
             bindings = <
-&trans  &trans    &trans  &trans    &trans                    &trans  &trans    &trans  &trans    &trans
-&trans  &mkp MB2  &trans  &mkp MB1  &trans                    &trans  &mkp MB1  &trans  &mkp MB2  &trans
-&trans  &trans    &trans  &trans    &trans                    &trans  &trans    &trans  &trans    &trans
-&trans  &trans    &trans  &trans    &tog AUTO_MOUSE   &trans    &trans  &trans            &trans  &trans    &trans
+&trans  &trans    &trans  &trans    &trans                             &trans  &trans    &trans  &trans    &trans
+&trans  &mkp MB2  &trans  &mkp MB1  &trans                             &trans  &mkp MB1  &trans  &mkp MB2  &trans
+&trans  &trans    &trans  &trans    &trans                             &trans  &trans    &trans  &trans    &trans
+&trans  &trans    &trans  &trans    &tog AUTO_MOUSE  &trans    &trans  &trans            &trans  &trans    &trans
             >;
         };
     };
